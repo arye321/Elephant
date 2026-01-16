@@ -397,7 +397,11 @@ function Elephant:Reset()
   Elephant:Print(Elephant.L['resetconfirm'])
 
   -- Force refresh of options frame
-  InterfaceOptionsFrame_OpenToCategory("Elephant")
+  if Settings and Settings.OpenToCategory then
+    Settings.OpenToCategory("Elephant")
+  elseif InterfaceOptionsFrame_OpenToCategory then
+    InterfaceOptionsFrame_OpenToCategory("Elephant")
+  end
 end
 
 --[[

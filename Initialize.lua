@@ -44,7 +44,7 @@ end
 
 local function SetTabButtonProperties(obj, name, typeInfo)
   obj:SetNormalFontObject(GameFontNormalSmall2)
-  getglobal(obj:GetName() .. "Text"):SetPoint("CENTER", obj, "CENTER", 0, 2)
+  _G[obj:GetName() .. "Text"]:SetPoint("CENTER", obj, "CENTER", 0, 2)
   obj:SetText(string.sub(name, 0, 1))
   obj:GetNormalTexture():SetVertexColor(
     ChatTypeInfo[typeInfo].r,

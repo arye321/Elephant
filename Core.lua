@@ -1,5 +1,20 @@
 --[[ Creating AddOn ]]
 Elephant = LibStub("AceAddon-3.0"):NewAddon("Elephant", "AceConsole-3.0", "AceEvent-3.0")
+
+-- Shims for modern WoW API
+if not GetLootMethod then
+  if C_PartyInfo and C_PartyInfo.GetLootMethod then
+    GetLootMethod = C_PartyInfo.GetLootMethod
+  else
+    GetLootMethod = function() return "FREE_FOR_ALL", nil, nil end
+  end
+end
+if not GetRaidRosterInfo then
+  if C_RaidInfo and C_RaidInfo.GetRaidRosterInfo then
+    GetRaidRosterInfo = C_RaidInfo.GetRaidRosterInfo
+  end
+end
+
 Elephant.L = LibStub("AceLocale-3.0"):GetLocale("Elephant")
 
 --[[ Bindings ]]

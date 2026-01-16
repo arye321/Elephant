@@ -283,6 +283,10 @@ function Elephant:SetupOptions()
 
   -- Adding slash command to access options
   Elephant:RegisterChatCommand("elephant", function()
-    InterfaceOptionsFrame_OpenToCategory("Elephant")
+    if Settings and Settings.OpenToCategory then
+      Settings.OpenToCategory("Elephant")
+    elseif InterfaceOptionsFrame_OpenToCategory then
+      InterfaceOptionsFrame_OpenToCategory("Elephant")
+    end
   end)
 end
